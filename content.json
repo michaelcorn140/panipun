@@ -1,0 +1,331 @@
+{
+ "team": [
+  {
+   "n": "Painah",
+   "r": "Lead Artist & Art Director",
+   "img": "team-painah-v5.webp",
+   "c": "#E0275F"
+  },
+  {
+   "n": "Arpie",
+   "r": "Live2D Artist",
+   "c": "#E64BD6"
+  },
+  {
+   "n": "Mmojito",
+   "r": "Live2D Artist",
+   "img": "team-gmdja-v4.webp",
+   "c": "#5FE3A1"
+  },
+  {
+   "n": "Lotie Work",
+   "r": "Artist",
+   "img": "team-lotie.webp",
+   "c": "#2EC7B5"
+  },
+  {
+   "n": "Alex",
+   "r": "Artist",
+   "c": "#F2A33A"
+  },
+  {
+   "n": "Mizu",
+   "r": "Rigger & Animator",
+   "c": "#4F86F7"
+  }
+ ],
+ "gallery": [
+  {
+   "src": "pf-koushi.webp",
+   "full": "pf-koushi-full.webp",
+   "ratio": 0.5625,
+   "c": "live2d",
+   "t": "porto",
+   "artists": "Arpie, Painah",
+   "anim": false,
+   "alt": "Koushi VTuber model by Arpie and Painah"
+  },
+  {
+   "src": "pf-painah-anim.webp",
+   "full": "pf-painah-anim-full.webp",
+   "ratio": 0.5625,
+   "c": "live2d",
+   "t": "porto",
+   "artists": "Arpie, Painah",
+   "anim": true,
+   "alt": "Painah VTuber model preview (animated) by Arpie and Painah"
+  },
+  {
+   "src": "pf-mojo-anim.webp",
+   "full": "pf-mojo-anim-full.webp",
+   "ratio": 0.5625,
+   "c": "live2d",
+   "t": "porto",
+   "artists": "Arpie, Painah",
+   "anim": true,
+   "alt": "Mojo VTuber model preview (animated) by Arpie and Painah"
+  },
+  {
+   "src": "pf-painah-card.webp",
+   "full": "pf-painah-card-full.webp",
+   "ratio": 1.333,
+   "c": "live2d",
+   "t": "porto",
+   "artists": "Arpie, Painah",
+   "anim": false,
+   "alt": "Painah VTuber model by Arpie and Painah"
+  },
+  {
+   "src": "pf-mojo-card.webp",
+   "full": "pf-mojo-card-full.webp",
+   "ratio": 1.333,
+   "c": "live2d",
+   "t": "porto",
+   "artists": "Arpie, Painah",
+   "anim": false,
+   "alt": "Mojo VTuber model by Arpie and Painah"
+  },
+  {
+   "src": "pf-numi.webp",
+   "full": "pf-numi-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Arpie",
+   "anim": false,
+   "alt": "Numi illustration by Arpie"
+  },
+  {
+   "src": "pf-painah-blue.webp",
+   "full": "pf-painah-blue-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Painah",
+   "anim": false,
+   "alt": "Painah illustration by Painah"
+  },
+  {
+   "src": "pf-painah-red.webp",
+   "full": "pf-painah-red-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Painah",
+   "anim": false,
+   "alt": "Painah illustration by Painah"
+  },
+  {
+   "src": "pf-xaia.webp",
+   "full": "pf-xaia-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Arpie",
+   "anim": false,
+   "alt": "Xaia illustration by Arpie"
+  },
+  {
+   "src": "pf-ells.webp",
+   "full": "pf-ells-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Lotie Work",
+   "anim": false,
+   "alt": "Ells Margaret Fanart"
+  },
+  {
+   "src": "pf-lotie.webp",
+   "full": "pf-lotie-full.webp",
+   "ratio": 1,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Lotie Work",
+   "anim": false,
+   "alt": "Lotie Summer"
+  },
+  {
+   "src": "pf-selena.webp",
+   "full": "pf-selena-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Lotie Work",
+   "anim": false,
+   "alt": "Selena Aspirant"
+  },
+  {
+   "src": "pf-iullspiel.webp",
+   "full": "pf-iullspiel-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Alex",
+   "anim": false,
+   "alt": "Anime illustration by Alex"
+  },
+  {
+   "src": "pf-xmas.webp",
+   "full": "pf-xmas-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Alex",
+   "anim": false,
+   "alt": "Christmas illustration by Alex"
+  },
+  {
+   "src": "pf-mm-beach.webp",
+   "full": "pf-mm-beach-full.webp",
+   "ratio": 1.279,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Mmojito",
+   "anim": false,
+   "alt": "Beach illustration by Mmojito"
+  },
+  {
+   "src": "pf-mm-vampire.webp",
+   "full": "pf-mm-vampire-full.webp",
+   "ratio": 1.279,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Mmojito",
+   "anim": false,
+   "alt": "Vampire illustration by Mmojito"
+  },
+  {
+   "src": "pf-mm-ninja.webp",
+   "full": "pf-mm-ninja-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Mmojito",
+   "anim": false,
+   "alt": "Character illustration by Mmojito"
+  },
+  {
+   "src": "pf-mm-maid.webp",
+   "full": "pf-mm-maid-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Mmojito",
+   "anim": false,
+   "alt": "Maid illustration by Mmojito"
+  },
+  {
+   "src": "pf-mm-fox.webp",
+   "full": "pf-mm-fox-full.webp",
+   "ratio": 1.279,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Mmojito",
+   "anim": false,
+   "alt": "Fox girl illustration by Mmojito"
+  }
+ ],
+ "services": [
+  {
+   "k": "live2d",
+   "vgen": "https://vgen.co/panipunstudio/service/vtuber-model-art-rig-high-quality/a2a99cf2-2888-404b-ba97-5ef140f1d311",
+   "name": "Live2D Model",
+   "color": "var(--pink)",
+   "feat": true,
+   "desc": "Eye-catching, playful Live2D models that bring your stream to life.",
+   "from": 150,
+   "start": 150,
+   "pkgs": [
+    {
+     "g": "Art only",
+     "rows": [
+      [
+       "Bust up",
+       150
+      ],
+      [
+       "Half body",
+       220
+      ],
+      [
+       "Full body",
+       350
+      ]
+     ]
+    },
+    {
+     "g": "Rig only",
+     "rows": [
+      [
+       "Basic rig · bust / half body",
+       200
+      ],
+      [
+       "Advanced rig · full body",
+       400
+      ],
+      [
+       "VBridger add-on",
+       300
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "k": "puppet",
+   "vgen": "https://vgen.co/panipunstudio/service/vtuber-model-puppet/34739947-419b-49cd-959d-1b479eb3f8d4",
+   "name": "VTuber Model Puppet",
+   "color": "var(--pink)",
+   "desc": "A cute, expressive puppet model so you can start streaming as your character.",
+   "from": 150,
+   "start": 150,
+   "flat": true
+  },
+  {
+   "k": "illust",
+   "vgen": "https://vgen.co/panipunstudio/service/anime-illustration/7282e881-0330-4c68-8365-d484033ac11a",
+   "name": "Anime Illustration",
+   "color": "var(--magenta)",
+   "desc": "Anime illustrations that make your character shine.",
+   "from": 45,
+   "start": 45,
+   "pkgs": [
+    {
+     "g": "Pricelist",
+     "rows": [
+      [
+       "Headshot",
+       45
+      ],
+      [
+       "Bust up",
+       55
+      ],
+      [
+       "Half body",
+       60
+      ],
+      [
+       "Knee up",
+       75
+      ],
+      [
+       "Full body",
+       100
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "contacts": {
+  "x": "https://x.com/panipunstudio",
+  "vgen": "https://vgen.co/panipunstudio",
+  "discord": "https://discord.com/users/panipunstudio",
+  "email": "panipunstudio@gmail.com",
+  "kofi": "https://ko-fi.com/panipunstudio",
+  "commsgg": "https://commission.gg/panipunstudio"
+ }
+}

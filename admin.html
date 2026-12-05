@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Panipun Studio</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("panipun-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>
+:root{--pink:#E0275F;--pink-deep:#B8204A;--ink:#1A0B12;--blush:#FFF1F5;--line:#F3D3DE;--bg:#FFF8FA;--card:#fff;--text:#1A0B12;--muted:#8a7a80;--field:#fff;--fline:rgba(0,0,0,.12);--soft:rgba(0,0,0,.05);
+ --display:'Avenir Next','Avenir','Nunito Sans',system-ui,sans-serif;--body:'TT Hoves','DM Sans',system-ui,sans-serif}
+html.dark{--bg:#140B10;--card:#1D1017;--text:#F5EEF1;--muted:#b3a1a8;--line:#3A2430;--field:#140B10;--fline:rgba(255,255,255,.15);--soft:rgba(255,255,255,.06);--blush:#2A1620}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 50% -10%,rgba(224,39,95,.18),transparent 60%),var(--bg)}
+.lcard{width:min(400px,100%);background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:34px 30px 28px;text-align:center;box-shadow:0 30px 70px rgba(126,18,50,.14)}
+.lcard img{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;box-shadow:0 10px 30px rgba(224,39,95,.3)}
+.lcard h1{font:800 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.lcard h1 span{color:var(--pink)}
+.lcard p{color:var(--muted);font-size:14px;margin:8px 0 22px}
+.lcard form{display:grid;gap:12px;text-align:left}
+.lcard label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pw{position:relative}
+.pw input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--fline);background:var(--field);padding:0 48px 0 16px;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.pw input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(224,39,95,.15)}
+.pw button{position:absolute;right:6px;top:6px;width:38px;height:38px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--muted)}
+.lbtn{height:50px;border:0;border-radius:14px;background:var(--pink);color:#fff;font:800 15px var(--display);letter-spacing:.03em;cursor:pointer;transition:background .2s,transform .2s}
+.lbtn:hover{background:var(--pink-deep)}
+.lbtn:disabled{opacity:.6;cursor:default}
+.lerr{min-height:20px;font-size:13px;color:#D0213F;text-align:center}
+.lback{display:inline-block;margin-top:18px;font-size:13px;color:var(--muted);text-decoration:none}
+.lback:hover{color:var(--pink)}
+.warn{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(242,163,58,.14);color:#9a5a00;font-size:13px;text-align:left;line-height:1.45}
+html.dark .warn{color:#F2C27A}
+
+/* app */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px 3vw;background:var(--card);border-bottom:1.5px solid var(--line)}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.top .brand img{width:40px;height:40px;border-radius:50%}
+.top .brand b{font:800 18px/1 var(--display);text-transform:uppercase}
+.top .brand b span{color:var(--pink)}
+.tabs{display:flex;gap:6px;margin-left:18px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--fline);background:none;border-radius:999px;padding:9px 15px;font-weight:600;font-size:13.5px;cursor:pointer}
+.tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.top .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+main{width:min(1180px,94vw);margin:26px auto 120px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.55}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 3vw;background:var(--card);border-top:1.5px solid var(--line)}
+.msg{font-size:13.5px;color:var(--muted);margin-right:auto}
+.msg.err{color:#D0213F}.msg.ok{color:#14915B}
+html.dark .msg.ok{color:#5FE3A1}
+.ab{border:0;border-radius:12px;padding:10px 16px;font-weight:600;font-size:13.5px;cursor:pointer;background:var(--soft);color:inherit;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ab.pri{background:var(--pink);color:#fff}
+.ab.pri:hover{background:var(--pink-deep)}
+.ab.dan{color:#D0213F}
+.ab:disabled{opacity:.5;cursor:default}
+.ab.sm{padding:7px 10px;border-radius:9px;font-size:12px}
+input[type=text],input[type=url],input[type=number],input[type=email],textarea,select{width:100%;border:1.5px solid var(--fline);border-radius:10px;padding:9px 11px;font-size:14px;background:var(--field);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+textarea{min-height:64px;resize:vertical}
+label.f{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.a-team{display:grid;gap:10px}
+.a-mem{display:grid;grid-template-columns:76px 1fr 1fr 56px auto;gap:12px;align-items:end;padding:12px}
+.a-ava{width:76px;height:76px;border-radius:50%;overflow:hidden;position:relative;cursor:pointer;background:var(--blush);border:3px solid var(--card);box-shadow:0 6px 18px rgba(224,39,95,.2);padding:0}
+.a-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.a-ava span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(26,11,18,.55);color:#fff;font-size:11px;font-weight:700;opacity:0;transition:opacity .2s}
+.a-ava:hover span,.a-ava.busy span{opacity:1}
+.a-mem input[type=color]{width:56px;height:40px;border:0;padding:0;background:none;cursor:pointer}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.a-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.a-g{overflow:hidden;display:flex;flex-direction:column}
+.a-g .th{height:160px;background:var(--blush) center top/cover no-repeat;position:relative}
+.a-g .th b{position:absolute;top:8px;left:8px;background:rgba(26,11,18,.7);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
+.a-g .bd{padding:10px;display:grid;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{border:1.5px solid var(--fline);background:none;border-radius:999px;padding:4px 9px;font-weight:600;font-size:11.5px;cursor:pointer}
+.chips button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.ck{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.a-g .btns{justify-content:space-between}
+.a-add{border:2px dashed rgba(224,39,95,.5);border-radius:16px;display:grid;place-items:center;min-height:220px;cursor:pointer;color:var(--pink);font-weight:700;font-size:14px;text-align:center;padding:16px;background:none}
+.seg{display:inline-flex;gap:6px;margin-bottom:14px}
+.seg button{border:1.5px solid var(--fline);background:none;border-radius:999px;padding:7px 13px;font-weight:600;font-size:12.5px;cursor:pointer}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+html.dark .seg button.on{background:#F5EEF1;color:#1A0B12;border-color:#F5EEF1}
+.a-sv{padding:14px;margin-bottom:12px;display:grid;gap:10px}
+.g3{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end}
+.a-pkg{border-radius:12px;background:var(--soft);padding:10px;display:grid;gap:6px}
+.a-pr{display:grid;grid-template-columns:1fr 110px auto;gap:6px}
+.a-ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pink);animation:sp 0.8s linear infinite;margin:60px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:760px){
+ .top{flex-wrap:wrap}.tabs{order:3;margin-left:0;width:100%}.top .brand b{font-size:15px}
+ .a-mem{grid-template-columns:64px 1fr 56px}.a-mem>div:nth-child(2){grid-column:2/4}.a-mem>div:nth-child(3){grid-column:1/3}.a-mem .btns{grid-column:1/-1}
+ .a-ava{width:64px;height:64px}.g3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="login" hidden>
+ <div class="lcard">
+  <img src="logo.png" alt="">
+  <h1>Admin <span>Panel</span></h1>
+  <p>Panipun Studio website</p>
+  <form id="lform">
+   <label for="pw">Password</label>
+   <div class="pw"><input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <button type="button" id="eye" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   <button class="lbtn" id="lbtn" type="submit">Log in</button>
+   <div class="lerr" id="lerr" role="alert"></div>
+  </form>
+  <div class="warn" id="lwarn" hidden></div>
+  <a class="lback" href="/">← Back to website</a>
+ </div>
+</section>
+
+<div id="app" hidden>
+ <header class="top">
+  <a class="brand" href="/" target="_blank" rel="noopener"><img src="logo.png" alt=""><b>Admin <span>Panel</span></b></a>
+  <nav class="tabs" id="tabs"><button data-k="team" class="on">Our Team</button><button data-k="gallery">Gallery</button><button data-k="services">Service</button><button data-k="contacts">Contacts</button></nav>
+  <div class="right"><a class="ab sm" href="/" target="_blank" rel="noopener">View site ↗</a><button class="ab sm" id="logout" type="button">Log out</button></div>
+ </header>
+ <main id="body"><div class="spin"></div></main>
+ <footer class="bar"><span class="msg" id="msg"></span><button class="ab" id="discard" type="button" hidden>Discard changes</button><button class="ab pri" id="save" type="button">Save &amp; publish</button></footer>
+</div>
+<input type="file" id="file1" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<input type="file" id="fileN" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const clone=o=>JSON.parse(JSON.stringify(o));
+ const api=async(path,body)=>{const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401&&path!=='login'){showLogin('Your session expired. Please log in again.');throw new Error('Please log in again')}
+  if(!r.ok)throw new Error(j.error||('Error '+r.status));return j};
+
+ // ---------- login ----------
+ function showLogin(err){$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=err||'';setTimeout(()=>$('pw').focus(),50)}
+ $('eye').onclick=()=>{const i=$('pw');i.type=i.type==='password'?'text':'password'};
+ $('lform').onsubmit=async e=>{e.preventDefault();const b=$('lbtn');b.disabled=true;b.textContent='Checking…';$('lerr').textContent='';
+  try{await api('login',{password:$('pw').value});$('pw').value='';start()}catch(err){$('lerr').textContent=err.message}
+  b.disabled=false;b.textContent='Log in'};
+ $('logout').onclick=async()=>{if(dirty&&!confirm('You have unsaved changes. Log out anyway?'))return;dirty=false;try{await api('logout',{})}catch(e){}showLogin()};
+
+ (async()=>{
+  try{const s=await api('session');
+   if(!s.ready.password||!s.ready.github){const w=$('lwarn');w.hidden=false;w.textContent='Setup needed in Vercel → Settings → Environment Variables: '+[!s.ready.password&&'ADMIN_PASSWORD',!s.ready.github&&'GITHUB_TOKEN'].filter(Boolean).join(' and ')+'. Redeploy after adding them.'}
+   s.loggedIn?start():showLogin()}
+  catch(e){showLogin('Cannot reach the admin server.')}
+ })();
+
+ // ---------- state ----------
+ let D=null, tab='team', dirty=false, pending={}, previews={};
+ const msg=(t,c)=>{$('msg').textContent=t;$('msg').className='msg'+(c?' '+c:'')};
+ const mark=()=>{dirty=true;$('discard').hidden=false;msg('Unsaved changes')};
+ addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+ const src=p=>{p=String(p||'');return previews[p]||(/^https:\/\//.test(p)?p:'/'+p.replace(/^\/+/,''))};
+
+ async function start(){
+  $('login').hidden=true;$('app').hidden=false;$('body').innerHTML='<div class="spin"></div>';
+  try{const r=await fetch('/content.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json()}
+  catch(e){$('body').innerHTML='';msg('Could not load content.json','err');return}
+  D.team.forEach(m=>m._o=m.n);dirty=false;$('discard').hidden=true;msg('');render();
+ }
+ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;[...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+ $('discard').onclick=()=>{if(confirm('Discard all unsaved changes?')){pending={};start()}};
+
+ // ---------- images ----------
+ const loadImg=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Cannot read '+f.name));i.src=u});
+ const toBlob=(c,q)=>new Promise(r=>c.toBlob(b=>{if(b&&b.type==='image/webp')r(b);else c.toBlob(r,'image/jpeg',q)},'image/webp',q));
+ async function resize(img,maxW,maxH,sq){let sx=0,sy=0,sw=img.naturalWidth,sh=img.naturalHeight;
+  if(sq){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}
+  const k=Math.min(1,maxW/sw,maxH/sh),c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);return toBlob(c,.86)}
+ const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+ async function up(blob){if(blob.size>3.2*1024*1024)throw new Error('Image is larger than 3 MB after compression');
+  const j=await api('upload',{type:blob.type,data:await b64(blob)});pending[j.path]=j.sha;previews[j.path]=URL.createObjectURL(blob);return j.path}
+ const pick=multi=>new Promise(res=>{const f=$(multi?'fileN':'file1');f.value='';f.onchange=()=>res([...f.files]);f.click()});
+
+ // ---------- builders ----------
+ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+ function field(label,val,on,type='text'){const w=el('div');w.append(el('label','f',label));const i=el(type==='area'?'textarea':'input');if(type!=='area')i.type=type;i.value=val==null?'':val;i.oninput=()=>{on(type==='number'?+i.value:i.value);mark()};w.append(i);return w}
+ function rowBtns(arr,i,re){const w=el('div','btns');
+  [['↑',()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];mark();re()}}],['↓',()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];mark();re()}}],['Delete',()=>{arr.splice(i,1);mark();re()},'dan']]
+   .forEach(([t,f,c])=>{const b=el('button','ab sm'+(c?' '+c:''),t);b.type='button';b.onclick=f;w.append(b)});return w}
+ function render(){if(!D)return;({team:rTeam,gallery:rGal,services:rSv,contacts:rCt})[tab]();window.scrollTo(0,0)}
+ const body=()=>{const b=$('body');b.innerHTML='';return b};
+
+ function rTeam(){const B=body();
+  B.append(el('p','hint','Click a photo to change the icon (it is cropped to a square automatically). Renaming a member also renames them on their Gallery works.'));
+  const list=el('div','a-team');
+  D.team.forEach((m,i)=>{const r=el('div','a-mem card');
+   const av=el('button','a-ava');av.type='button';av.title='Change icon';const im=el('img');im.src=src(m.img||'logo.png');im.alt='';const sp=el('span',null,'Change');av.append(im,sp);
+   av.onclick=async()=>{const [f]=await pick();if(!f)return;av.classList.add('busy');sp.textContent='Uploading…';
+    try{m.img=await up(await resize(await loadImg(f),600,600,true));im.src=src(m.img);mark()}catch(e){msg(e.message,'err')}
+    av.classList.remove('busy');sp.textContent='Change'};
+   const col=el('div');col.append(el('label','f','Color'));const ci=el('input');ci.type='color';ci.value=/^#[0-9a-fA-F]{6}$/.test(m.c)?m.c:'#E0275F';ci.oninput=()=>{m.c=ci.value;mark()};col.append(ci);
+   r.append(av,field('Name',m.n,v=>m.n=v),field('Job / role',m.r,v=>m.r=v),col,rowBtns(D.team,i,rTeam));list.append(r)});
+  B.append(list);const add=el('button','ab','+ Add member');add.type='button';add.style.marginTop='14px';add.onclick=()=>{D.team.push({n:'New Member',r:'Artist',c:'#E0275F'});mark();rTeam()};B.append(add)}
+
+ let gcat='live2d';
+ function rGal(){const B=body();
+  B.append(el('p','hint','Upload works to the category you have open (several at once is fine). Tag each work with its artists so it shows under their name. GIFs stay animated (max about 3 MB).'));
+  const seg=el('div','seg');[['live2d','Live2D'],['illust','Illustration']].forEach(([k,t])=>{const b=el('button',k===gcat?'on':'',t+' ('+D.gallery.filter(g=>(g.c==='live2d'?'live2d':'illust')===k).length+')');b.type='button';b.onclick=()=>{gcat=k;rGal()};seg.append(b)});B.append(seg);
+  const grid=el('div','a-gal');
+  const add=el('button','a-add');add.type='button';add.innerHTML='+ Upload '+(gcat==='live2d'?'Live2D':'illustration')+' works<br><small style="font-weight:500;opacity:.8">PNG, JPG, WebP or GIF</small>';
+  add.onclick=async()=>{const fs=await pick(true);if(!fs.length)return;
+   for(let k=0;k<fs.length;k++){const f=fs[k];add.textContent=`Uploading ${k+1} / ${fs.length}…`;
+    try{const img=await loadImg(f),ratio=+(img.naturalHeight/img.naturalWidth).toFixed(3);let s,full,anim=false;
+     if(f.type==='image/gif'){s=full=await up(f);anim=true}else{full=await up(await resize(img,2048,2048));s=await up(await resize(img,900,1800))}
+     D.gallery.unshift({src:s,full,ratio,c:gcat,t:'porto',artists:'',anim,alt:''});mark()}catch(e){msg(e.message,'err')}}
+   rGal()};
+  grid.append(add);
+  const names=D.team.map(m=>m.n);
+  D.gallery.forEach((g,i)=>{if((g.c==='live2d'?'live2d':'illust')!==gcat)return;
+   const c=el('div','a-g card');const th=el('div','th');th.style.backgroundImage=`url("${encodeURI(src(g.src))}")`;if(g.anim)th.append(el('b',null,'▶ Animated'));
+   const bd=el('div','bd');bd.append(el('label','f','Artists'));
+   const ch=el('div','chips');const cur=()=>String(g.artists||'').split(',').map(x=>x.trim()).filter(Boolean);
+   [...names,...cur().filter(n=>!names.includes(n))].forEach(n=>{const b=el('button',cur().includes(n)?'on':'',n);b.type='button';b.onclick=()=>{let a=cur();a=a.includes(n)?a.filter(x=>x!==n):[...a,n];g.artists=a.join(', ');b.classList.toggle('on');mark()};ch.append(b)});
+   const r2=el('div','row2');
+   const sel=(lab,val,opts,on)=>{const w=el('div');w.append(el('label','f',lab));const s=el('select');opts.forEach(([v,t])=>{const o=el('option',null,t);o.value=v;s.append(o)});s.value=val;s.onchange=()=>{on(s.value);mark();rGal()};w.append(s);return w};
+   r2.append(sel('Category',g.c==='live2d'?'live2d':'illust',[['live2d','Live2D'],['illust','Illustration']],v=>g.c=v),sel('Type',g.t==='comms'?'comms':'porto',[['porto','Portfolio'],['comms','Client work']],v=>g.t=v));
+   const ck=el('label','ck');const cb=el('input');cb.type='checkbox';cb.checked=!!g.anim;cb.onchange=()=>{g.anim=cb.checked;mark();rGal()};ck.append(cb,document.createTextNode('Animated (GIF)'));
+   const rb=rowBtns(D.gallery,i,rGal);
+   bd.append(ch,r2,ck,rb);c.append(th,bd);grid.append(c)});
+  B.append(grid)}
+
+ function rSv(){const B=body();
+  B.append(el('p','hint','Edit names, descriptions, prices and VGen links. Prices are in USD. "Starting price" is shown next to the service name.'));
+  D.services.forEach((s,i)=>{const w=el('div','a-sv card');const g3=el('div','g3');
+   const fl=el('label','ck');fl.style.paddingBottom='10px';const fc=el('input');fc.type='checkbox';fc.checked=!!s.flat;fc.onchange=()=>{s.flat=fc.checked;mark()};fl.append(fc,document.createTextNode('Flat price (no "from")'));
+   g3.append(field('Service name',s.name,v=>s.name=v),field('Starting price ($)',s.start,v=>{s.start=v;s.from=v},'number'),fl);
+   w.append(g3,field('Description',s.desc,v=>s.desc=v,'area'),field('VGen link for this service',s.vgen,v=>s.vgen=v.trim(),'url'));
+   (s.pkgs=s.pkgs||[]).forEach((p,pi)=>{const pk=el('div','a-pkg');
+    const hd=el('div','a-pr');hd.append(field('Price table title',p.g,v=>p.g=v),el('span'));const dp=el('button','ab sm dan','Remove table');dp.type='button';dp.style.alignSelf='end';dp.onclick=()=>{s.pkgs.splice(pi,1);mark();rSv()};hd.append(dp);pk.append(hd);
+    (p.rows=p.rows||[]).forEach((row,ri)=>{const r=el('div','a-pr');
+     const n=el('input');n.type='text';n.value=row[0];n.placeholder='Item';n.oninput=()=>{row[0]=n.value;mark()};
+     const v=el('input');v.type='number';v.value=row[1];v.placeholder='Price';v.oninput=()=>{row[1]=+v.value;mark()};
+     const d=el('button','ab sm','✕');d.type='button';d.onclick=()=>{p.rows.splice(ri,1);mark();rSv()};r.append(n,v,d);pk.append(r)});
+    const ar=el('button','ab sm','+ Add price row');ar.type='button';ar.style.justifySelf='start';ar.onclick=()=>{p.rows.push(['New item',0]);mark();rSv()};pk.append(ar);w.append(pk)});
+   const bt=el('div','btns');const ap=el('button','ab sm','+ Add price table');ap.type='button';ap.onclick=()=>{s.pkgs.push({g:'Pricelist',rows:[['Item',0]]});mark();rSv()};
+   bt.append(ap,...rowBtns(D.services,i,rSv).children);w.append(bt);B.append(w)});
+  const add=el('button','ab','+ Add service');add.type='button';add.onclick=()=>{D.services.push({k:'svc'+Date.now(),name:'New Service',color:'var(--pink)',desc:'',start:0,from:0,flat:true,vgen:'',pkgs:[]});mark();rSv()};B.append(add)}
+
+ function rCt(){const B=body();
+  B.append(el('p','hint','These links are used by the social icons on every page and by the VGen / Comms GG / Ko-fi buttons in Service. Links must start with https://'));
+  const g=el('div','a-ct');
+  [['x','X (Twitter)'],['vgen','VGen'],['discord','Discord'],['email','Email address'],['kofi','Ko-fi'],['commsgg','Comms GG']].forEach(([k,l])=>g.append(field(l,D.contacts[k],v=>D.contacts[k]=v.trim(),k==='email'?'email':'url')));
+  B.append(g)}
+
+ // ---------- save ----------
+ function build(){const c=clone(D);
+  const ren=D.team.filter(m=>m._o&&m._o!==String(m.n).trim()).map(m=>[m._o,String(m.n).trim()]);
+  c.team.forEach(m=>{delete m._o;m.n=String(m.n||'').trim();m.r=String(m.r||'').trim();if(!m.img)delete m.img});
+  if(c.team.some(m=>!m.n))throw new Error('Every member needs a name');
+  if(new Set(c.team.map(m=>m.n)).size!==c.team.length)throw new Error('Two members have the same name');
+  if(ren.length)c.gallery.forEach(it=>{it.artists=String(it.artists||'').split(',').map(x=>{x=x.trim();const r=ren.find(([o])=>o===x);return r?r[1]:x}).filter(Boolean).join(', ')});
+  c.services.forEach(s=>{if(s.vgen&&!/^https:\/\//.test(s.vgen))throw new Error('VGen link for "'+s.name+'" must start with https://');s.start=+s.start||0;s.from=s.start});
+  for(const [k,u] of Object.entries(c.contacts)){if(!u)continue;if(k==='email'){if(!/^[^\s@]+@[^\s@]+$/.test(u))throw new Error('Email address looks wrong')}else if(!/^https:\/\//.test(u))throw new Error('Contact links must start with https://')}
+  return c}
+ $('save').onclick=async()=>{if(!dirty){msg('Nothing to save');return}
+  const b=$('save');b.disabled=true;msg('Publishing…');
+  try{const c=build();const files=Object.entries(pending).map(([path,sha])=>({path,sha}));
+   await api('save',{content:c,files});
+   D=c;D.team.forEach(m=>m._o=m.n);pending={};dirty=false;$('discard').hidden=true;
+   msg('Saved! The live website updates in about 1 minute.','ok');render()}
+  catch(e){msg('Could not save: '+e.message,'err')}
+  b.disabled=false};
+})();
+</script>
+</body>
+</html>

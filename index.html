@@ -1401,7 +1401,7 @@ html.dark .gx-cats button.on{border-color:var(--pink)}
 <canvas id="snow" aria-hidden="true"></canvas>
 <script>
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeSrc=u=>{u=String(u||'');return /^https:\/\//.test(u)||/^\/_blob\/[\w.-]+$/.test(u)||/^[\w.-]+$/.test(u)?u:''};
+const safeSrc=u=>{u=String(u||'');return /^https:\/\//.test(u)||/^\/_blob\/[\w.-]+$/.test(u)||/^(uploads\/)?[\w.-]+$/.test(u)?u:''};
 const safeUrl=u=>{u=String(u||'');return /^https:\/\//.test(u)?u:'#'};
 const ICONS={
  live2d:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="5"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M10 8.5h.01M14 8.5h.01"/></svg>',
@@ -1943,6 +1943,14 @@ html.dark .a-pkg{background:rgba(255,255,255,.04)}
  const APPLY={team:v=>{S.team=v;renderTeam(v);renderGallery(S.gallery)},gallery:v=>{S.gallery=v;renderGallery(v)},services:v=>{S.services=v;applyContacts(S.contacts);renderServices(v)},contacts:v=>{S.contacts=Object.assign(clone(DEF.contacts),v);applyContacts(S.contacts);renderServices(S.services)}};
  const sameAs=(k,v)=>JSON.stringify(S[k])===JSON.stringify(v);
  renderGallery(S.gallery);
+
+ // published content (content.json, edited from /admin); a live database below takes priority
+ fetch('content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{
+  if(!c||typeof c!=='object')return;
+  ['team','gallery','services','contacts'].forEach(k=>{const v=c[k];if(!v||S.live[k])return;
+   if(k==='contacts'?typeof v!=='object':!Array.isArray(v))return;
+   if(!sameAs(k,k==='contacts'?Object.assign(clone(DEF.contacts),v):v))APPLY[k](clone(v))})
+ }).catch(()=>{});
 
  if(!window.claude||!claude.use) return;
  (async()=>{
