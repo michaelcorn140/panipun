@@ -36,6 +36,16 @@
  ],
  "gallery": [
   {
+   "src": "uploads/mxa45yq7-bd264630.webp",
+   "full": "uploads/mxa45x1j-1a96315a.webp",
+   "ratio": 1.334,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Lotie Work",
+   "anim": false,
+   "alt": ""
+  },
+  {
    "src": "pf-koushi.webp",
    "full": "pf-koushi-full.webp",
    "ratio": 0.5625,
@@ -88,16 +98,6 @@
   {
    "src": "pf-painah-blue.webp",
    "full": "pf-painah-blue-full.webp",
-   "ratio": 1.333,
-   "c": "illust",
-   "t": "porto",
-   "artists": "Painah",
-   "anim": false,
-   "alt": "Painah illustration by Painah"
-  },
-  {
-   "src": "pf-painah-red.webp",
-   "full": "pf-painah-red-full.webp",
    "ratio": 1.333,
    "c": "illust",
    "t": "porto",
