@@ -86,16 +86,6 @@
    "alt": "Mojo VTuber model by Arpie and Painah"
   },
   {
-   "src": "pf-numi.webp",
-   "full": "pf-numi-full.webp",
-   "ratio": 1.333,
-   "c": "illust",
-   "t": "porto",
-   "artists": "Arpie",
-   "anim": false,
-   "alt": "Numi illustration by Arpie"
-  },
-  {
    "src": "pf-painah-blue.webp",
    "full": "pf-painah-blue-full.webp",
    "ratio": 1.333,
@@ -104,6 +94,16 @@
    "artists": "Painah",
    "anim": false,
    "alt": "Painah illustration by Painah"
+  },
+  {
+   "src": "pf-numi.webp",
+   "full": "pf-numi-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Arpie",
+   "anim": false,
+   "alt": "Numi illustration by Arpie"
   },
   {
    "src": "pf-painah-red.webp",
