@@ -96,16 +96,6 @@
    "alt": "Painah illustration by Painah"
   },
   {
-   "src": "pf-numi.webp",
-   "full": "pf-numi-full.webp",
-   "ratio": 1.333,
-   "c": "illust",
-   "t": "porto",
-   "artists": "Arpie",
-   "anim": false,
-   "alt": "Numi illustration by Arpie"
-  },
-  {
    "src": "pf-painah-red.webp",
    "full": "pf-painah-red-full.webp",
    "ratio": 1.333,
@@ -114,6 +104,16 @@
    "artists": "Painah",
    "anim": false,
    "alt": "Painah illustration by Painah"
+  },
+  {
+   "src": "pf-numi.webp",
+   "full": "pf-numi-full.webp",
+   "ratio": 1.333,
+   "c": "illust",
+   "t": "porto",
+   "artists": "Arpie",
+   "anim": false,
+   "alt": "Numi illustration by Arpie"
   },
   {
    "src": "pf-xaia.webp",
@@ -281,7 +281,8 @@
    "desc": "A cute, expressive puppet model so you can start streaming as your character.",
    "from": 150,
    "start": 150,
-   "flat": true
+   "flat": true,
+   "pkgs": []
   },
   {
    "k": "illust",
